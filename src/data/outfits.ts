@@ -1,0 +1,586 @@
+import { CharacterId } from '../types';
+
+export type WardrobeTabId = 'mochi_outfits' | 'smochi_outfits' | 'hats' | 'shoes' | 'items';
+export type WardrobeSlot = 'outfit' | 'hat' | 'shoes';
+export type WardrobeRarity = 'Common' | 'Rare' | 'Epic' | 'Legendary' | 'Mythic';
+
+export interface WardrobeItemDef {
+  id: string;
+  slot: WardrobeSlot;
+  character: CharacterId | 'both';
+  name: string;
+  emoji: string;
+  priceFp: number;
+  rarity: WardrobeRarity;
+  accentHex: string;
+  description: string;
+}
+
+export const MOCHI_OUTFITS_12: WardrobeItemDef[] = [
+  {
+    id: 'mochi_outfit_hoodie',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Midnight-Navy Full Tracksuit',
+    emoji: '🧥',
+    priceFp: 10000,
+    rarity: 'Common',
+    accentHex: '#1E3A8A',
+    description: 'Full-body royal-navy fleece zip jacket, long sleeves & matching track pants.',
+  },
+  {
+    id: 'mochi_outfit_striped_tee',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Deep-Crimson Full Hoodie & Pants',
+    emoji: '❤️',
+    priceFp: 15000,
+    rarity: 'Common',
+    accentHex: '#7F1D1D',
+    description: 'Rich dark-crimson long-sleeve pullover hoodie paired with deep garnet pants.',
+  },
+  {
+    id: 'mochi_outfit_raincoat',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Forest-Emerald Full Raincoat & Boots',
+    emoji: '🌲',
+    priceFp: 22000,
+    rarity: 'Common',
+    accentHex: '#064E3B',
+    description: 'Glossy deep-emerald long storm coat with full sleeves, rain trousers & brass snaps.',
+  },
+  {
+    id: 'mochi_outfit_varsity',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Dark-Burgundy Varsity Jacket & Jeans',
+    emoji: '🏈',
+    priceFp: 30000,
+    rarity: 'Rare',
+    accentHex: '#831843',
+    description: 'Deep burgundy letterman jacket with gold-trimmed long sleeves & dark indigo jeans.',
+  },
+  {
+    id: 'mochi_outfit_chef',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Charcoal-Black Master Chef Full Uniform',
+    emoji: '👨‍🍳',
+    priceFp: 38000,
+    rarity: 'Rare',
+    accentHex: '#18181B',
+    description: 'Obsidian double-breasted master chef jacket, full sleeves, dark trousers & red sash.',
+  },
+  {
+    id: 'mochi_outfit_detective',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Dark-Chocolate Detective Long Trench Coat',
+    emoji: '🕵️',
+    priceFp: 46000,
+    rarity: 'Rare',
+    accentHex: '#78350F',
+    description: 'Tailored dark-espresso full-length trench coat, long sleeves, trousers & gold glasses.',
+  },
+  {
+    id: 'mochi_outfit_pirate',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Deep-Navy Pirate Captain Full Coat',
+    emoji: '🏴‍☠️',
+    priceFp: 55000,
+    rarity: 'Epic',
+    accentHex: '#1E3A8A',
+    description: 'Midnight-navy captain frock coat with crimson lapels, gold epaulets & full trousers.',
+  },
+  {
+    id: 'mochi_outfit_ninja',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Obsidian-Black Full Ninja Suit',
+    emoji: '🥷',
+    priceFp: 64000,
+    rarity: 'Epic',
+    accentHex: '#0F172A',
+    description: 'Full-body stealth obsidian shinobi tunic, wrapped sleeves, trousers & crimson sash.',
+  },
+  {
+    id: 'mochi_outfit_superhero',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Royal-Blue & Crimson Full Superhero Suit',
+    emoji: '🦸',
+    priceFp: 73000,
+    rarity: 'Epic',
+    accentHex: '#1E3A8A',
+    description: 'Full-coverage royal-blue power suit, long sleeves, trousers, gold emblem & crimson cape.',
+  },
+  {
+    id: 'mochi_outfit_astronaut',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Deep-Indigo Galaxy Astronaut Full Suit',
+    emoji: '👩‍🚀',
+    priceFp: 82000,
+    rarity: 'Legendary',
+    accentHex: '#312E81',
+    description: 'Deep-indigo cosmic space suit with full pressurized sleeves, trousers & life-support pack.',
+  },
+  {
+    id: 'mochi_outfit_king',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Imperial-Purple & Gold Full King Robe',
+    emoji: '👑',
+    priceFp: 91000,
+    rarity: 'Legendary',
+    accentHex: '#4C1D95',
+    description: 'Royal plum velvet full-length robe with gold trim, plush collar, long sleeves & trousers.',
+  },
+  {
+    id: 'mochi_outfit_dragon',
+    slot: 'outfit',
+    character: 'mochi',
+    name: 'Obsidian & Gold Full Dragon Armor',
+    emoji: '🐉',
+    priceFp: 100000,
+    rarity: 'Mythic',
+    accentHex: '#0F172A',
+    description: 'Mythic obsidian-black & burnished-gold full dragon-plate armor with crimson chest gem.',
+  },
+];
+
+export const SMOCHI_OUTFITS_12: WardrobeItemDef[] = [
+  {
+    id: 'smochi_outfit_sweater',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Deep-Plum Full Knit Sweater & Pants',
+    emoji: '🧶',
+    priceFp: 10000,
+    rarity: 'Common',
+    accentHex: '#4C1D95',
+    description: 'Rich royal-plum long-sleeve knit sweater paired with deep midnight trousers.',
+  },
+  {
+    id: 'smochi_outfit_sundress',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Dark-Maroon Long-Sleeve Maxi Dress',
+    emoji: '👗',
+    priceFp: 15000,
+    rarity: 'Common',
+    accentHex: '#7F1D1D',
+    description: 'Elegant deep-maroon long-sleeve ankle-length dress with warm gold waist sash.',
+  },
+  {
+    id: 'smochi_outfit_sailor',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Midnight-Navy Sailor Full Uniform',
+    emoji: '🎀',
+    priceFp: 22000,
+    rarity: 'Common',
+    accentHex: '#0F172A',
+    description: 'Full-length midnight-navy sailor uniform with long sleeves, pleated skirt & crimson bow.',
+  },
+  {
+    id: 'smochi_outfit_cardigan',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Deep-Emerald Full Velvet Cardigan Set',
+    emoji: '💚',
+    priceFp: 30000,
+    rarity: 'Rare',
+    accentHex: '#064E3B',
+    description: 'Lush deep-emerald velvet long cardigan with gold buttons & tailored dark trousers.',
+  },
+  {
+    id: 'smochi_outfit_strawberry',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Ruby-Crimson Full-Length Frill Gown',
+    emoji: '🍓',
+    priceFp: 38000,
+    rarity: 'Rare',
+    accentHex: '#9F1239',
+    description: 'Sumptuous ruby-crimson full-sleeve tiered gown with gold piping & velvet hem.',
+  },
+  {
+    id: 'smochi_outfit_baker',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Dark-Berry Baker Full Apron & Long Dress',
+    emoji: '🧁',
+    priceFp: 46000,
+    rarity: 'Rare',
+    accentHex: '#831843',
+    description: 'Deep-berry long-sleeve dress layered with a rich plum full pastry apron.',
+  },
+  {
+    id: 'smochi_outfit_popstar',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Royal-Indigo Pop-Star Full Jacket & Pants',
+    emoji: '🌟',
+    priceFp: 55000,
+    rarity: 'Epic',
+    accentHex: '#312E81',
+    description: 'Stage-ready deep-indigo sequined jacket, full sleeves, dark pants & neon visor.',
+  },
+  {
+    id: 'smochi_outfit_witch',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Midnight-Violet Full Witch Cloak & Gown',
+    emoji: '🪄',
+    priceFp: 64000,
+    rarity: 'Epic',
+    accentHex: '#4C1D95',
+    description: 'Full-length midnight-violet sorcerer gown & velvet cloak with golden clasp.',
+  },
+  {
+    id: 'smochi_outfit_fairy',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Deep-Teal Enchanted Forest Full Gown',
+    emoji: '🧚',
+    priceFp: 73000,
+    rarity: 'Epic',
+    accentHex: '#115E59',
+    description: 'Deep forest-teal floor-length gown with long sleeves & luminous emerald-gold wings.',
+  },
+  {
+    id: 'smochi_outfit_cyber',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Black & Neon-Magenta Cyber Full Hoodie Set',
+    emoji: '⚡',
+    priceFp: 82000,
+    rarity: 'Legendary',
+    accentHex: '#0F172A',
+    description: 'Obsidian-black full cyber hoodie & trousers accented with glowing neon-magenta trim.',
+  },
+  {
+    id: 'smochi_outfit_princess',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Royal-Burgundy & Gold Full Princess Ballgown',
+    emoji: '👸',
+    priceFp: 91000,
+    rarity: 'Legendary',
+    accentHex: '#831843',
+    description: 'Grand royal-burgundy satin ballgown with full sleeves, gold corset & ruby crest.',
+  },
+  {
+    id: 'smochi_outfit_angel',
+    slot: 'outfit',
+    character: 'smochi',
+    name: 'Midnight-Galaxy Full Celestial Starlight Gown',
+    emoji: '🌌',
+    priceFp: 100000,
+    rarity: 'Mythic',
+    accentHex: '#1E1B4B',
+    description: 'Mythic midnight-galaxy full-length starlight gown with radiant golden celestial wings.',
+  },
+];
+
+export const SHARED_HATS_10: WardrobeItemDef[] = [
+  {
+    id: 'hat_propellor',
+    slot: 'hat',
+    character: 'both',
+    name: 'Cute Propellor Cap',
+    emoji: '🧢',
+    priceFp: 10000,
+    rarity: 'Common',
+    accentHex: '#1E3A8A',
+    description: 'Colorful paneled beanie cap topped with a cheerful spinner.',
+  },
+  {
+    id: 'hat_beanie',
+    slot: 'hat',
+    character: 'both',
+    name: 'Cozy Knit Beanie',
+    emoji: '🧶',
+    priceFp: 18000,
+    rarity: 'Common',
+    accentHex: '#9F1239',
+    description: 'Warm ribbed winter knit beanie with a fluffy cream pom-pom.',
+  },
+  {
+    id: 'hat_frog',
+    slot: 'hat',
+    character: 'both',
+    name: 'Frog Plush Hat',
+    emoji: '🐸',
+    priceFp: 26000,
+    rarity: 'Rare',
+    accentHex: '#065F46',
+    description: 'Adorable froggy hood hat with big pop-up frog eyes.',
+  },
+  {
+    id: 'hat_bunny',
+    slot: 'hat',
+    character: 'both',
+    name: 'Bunny Ears Headband',
+    emoji: '🐰',
+    priceFp: 35000,
+    rarity: 'Rare',
+    accentHex: '#831843',
+    description: 'Tall plush bunny ears headband with velvet ribbon band.',
+  },
+  {
+    id: 'hat_beret',
+    slot: 'hat',
+    character: 'both',
+    name: 'Strawberry Beret',
+    emoji: '🍓',
+    priceFp: 45000,
+    rarity: 'Rare',
+    accentHex: '#9F1239',
+    description: 'Sweet berry-crimson French beret topped with a green leaf stem.',
+  },
+  {
+    id: 'hat_chef',
+    slot: 'hat',
+    character: 'both',
+    name: 'Chef Toque Hat',
+    emoji: '👨‍🍳',
+    priceFp: 55000,
+    rarity: 'Epic',
+    accentHex: '#334155',
+    description: 'Tall puffy master-bakery toque for culinary snack escapes.',
+  },
+  {
+    id: 'hat_pirate',
+    slot: 'hat',
+    character: 'both',
+    name: 'Pirate Tricorne Hat',
+    emoji: '🏴‍☠️',
+    priceFp: 66000,
+    rarity: 'Epic',
+    accentHex: '#0F172A',
+    description: 'Captain three-cornered hat trimmed with gold & skull emblem.',
+  },
+  {
+    id: 'hat_wizard',
+    slot: 'hat',
+    character: 'both',
+    name: 'Wizard Star Hat',
+    emoji: '🧙',
+    priceFp: 78000,
+    rarity: 'Epic',
+    accentHex: '#312E81',
+    description: 'Pointed midnight-indigo sorcerer hat with glowing gold stars.',
+  },
+  {
+    id: 'hat_astronaut',
+    slot: 'hat',
+    character: 'both',
+    name: 'Astronaut Glass Helmet',
+    emoji: '🪐',
+    priceFp: 90000,
+    rarity: 'Legendary',
+    accentHex: '#1E3A8A',
+    description: 'Crystal-clear space explorer dome with golden antenna.',
+  },
+  {
+    id: 'hat_crown',
+    slot: 'hat',
+    character: 'both',
+    name: 'Diamond & Gold Royal Crown',
+    emoji: '👑',
+    priceFp: 100000,
+    rarity: 'Mythic',
+    accentHex: '#FACC15',
+    description: 'Gleaming solid-gold royal crown encrusted with sparkling diamonds.',
+  },
+];
+
+export const SHARED_SHOES_10: WardrobeItemDef[] = [
+  {
+    id: 'shoe_sneakers',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Classic Red Sneakers',
+    emoji: '👟',
+    priceFp: 10000,
+    rarity: 'Common',
+    accentHex: '#7F1D1D',
+    description: 'Crisp crimson canvas high-tops with white rubber soles.',
+  },
+  {
+    id: 'shoe_bunny_slippers',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Fluffy Bunny Slippers',
+    emoji: '🐇',
+    priceFp: 18000,
+    rarity: 'Common',
+    accentHex: '#831843',
+    description: 'Plush velvet bunny slippers with tiny sculpted bunny ears.',
+  },
+  {
+    id: 'shoe_rain_boots',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Yellow Rain Boots',
+    emoji: '🥾',
+    priceFp: 26000,
+    rarity: 'Rare',
+    accentHex: '#D97706',
+    description: 'Glossy puddle-stomping golden-amber rubber wellington boots.',
+  },
+  {
+    id: 'shoe_roller_skates',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Pastel Roller Skates',
+    emoji: '🛼',
+    priceFp: 35000,
+    rarity: 'Rare',
+    accentHex: '#831843',
+    description: 'Retro rose-plum & teal quad skates with glowing wheels.',
+  },
+  {
+    id: 'shoe_winter_boots',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Cozy Fur Winter Boots',
+    emoji: '❄️',
+    priceFp: 45000,
+    rarity: 'Rare',
+    accentHex: '#78350F',
+    description: 'Toasty dark-chestnut suede snow boots lined with warm wool.',
+  },
+  {
+    id: 'shoe_mary_janes',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Sparkly Pink Mary-Janes',
+    emoji: '🩰',
+    priceFp: 55000,
+    rarity: 'Epic',
+    accentHex: '#9F1239',
+    description: 'Glittering ruby-rose party shoes with golden ankle straps & bows.',
+  },
+  {
+    id: 'shoe_ninja_tabi',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Ninja Tabi Boots',
+    emoji: '🥷',
+    priceFp: 66000,
+    rarity: 'Epic',
+    accentHex: '#0F172A',
+    description: 'Wrapped obsidian shinobi boots built for silent hallway dashes.',
+  },
+  {
+    id: 'shoe_winged_sandals',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Golden Winged Sandals',
+    emoji: '🪽',
+    priceFp: 78000,
+    rarity: 'Epic',
+    accentHex: '#D97706',
+    description: 'Mythical Hermes-inspired gold sandals with soaring side wings.',
+  },
+  {
+    id: 'shoe_rocket_boots',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Rocket Hover-Boots',
+    emoji: '🚀',
+    priceFp: 90000,
+    rarity: 'Legendary',
+    accentHex: '#1E3A8A',
+    description: 'Turbo chrome & royal-navy hover-boots with glowing thruster rings.',
+  },
+  {
+    id: 'shoe_galaxy_kicks',
+    slot: 'shoes',
+    character: 'both',
+    name: 'Legendary Diamond Galaxy Kicks',
+    emoji: '💎',
+    priceFp: 100000,
+    rarity: 'Mythic',
+    accentHex: '#4C1D95',
+    description: 'Cosmic midnight-violet sneakers studded with radiant star diamonds.',
+  },
+];
+
+export const ALL_WARDROBE_ITEMS: WardrobeItemDef[] = [
+  ...MOCHI_OUTFITS_12,
+  ...SMOCHI_OUTFITS_12,
+  ...SHARED_HATS_10,
+  ...SHARED_SHOES_10,
+];
+
+const WARDROBE_BY_ID = new Map<string, WardrobeItemDef>(
+  ALL_WARDROBE_ITEMS.map((item) => [item.id, item]),
+);
+
+export function getWardrobeItem(id: string | null | undefined): WardrobeItemDef | undefined {
+  if (!id) return undefined;
+  return WARDROBE_BY_ID.get(id);
+}
+
+export function getWardrobeItemsForTab(
+  tab: Exclude<WardrobeTabId, 'items'>,
+): WardrobeItemDef[] {
+  switch (tab) {
+    case 'mochi_outfits':
+      return MOCHI_OUTFITS_12;
+    case 'smochi_outfits':
+      return SMOCHI_OUTFITS_12;
+    case 'hats':
+      return SHARED_HATS_10;
+    case 'shoes':
+      return SHARED_SHOES_10;
+  }
+}
+
+export const LEGACY_WARDROBE_MAP: Record<string, string> = {
+  mochi_royal_crown: 'hat_crown',
+  mochi_super_cape: 'mochi_outfit_superhero',
+  mochi_blue_hoodie: 'mochi_outfit_hoodie',
+  mochi_detective: 'mochi_outfit_detective',
+  mochi_chef: 'mochi_outfit_chef',
+  mochi_astronaut: 'mochi_outfit_astronaut',
+  mochi_pirate: 'mochi_outfit_pirate',
+  mochi_frog_hood: 'hat_frog',
+  mochi_cool_shades: 'mochi_outfit_varsity',
+  mochi_wizard: 'hat_wizard',
+  mochi_winter: 'hat_beanie',
+  mochi_angel: 'mochi_outfit_king',
+  smochi_princess: 'smochi_outfit_princess',
+  smochi_strawberry: 'smochi_outfit_strawberry',
+  smochi_witch: 'smochi_outfit_witch',
+  smochi_bunny: 'hat_bunny',
+  smochi_sailor: 'smochi_outfit_sailor',
+  smochi_heart_shades: 'smochi_outfit_cardigan',
+  smochi_kitty_cape: 'smochi_outfit_sundress',
+  smochi_flower_crown: 'hat_beret',
+  smochi_baker: 'smochi_outfit_baker',
+  smochi_fairy: 'smochi_outfit_fairy',
+  smochi_sweater: 'smochi_outfit_sweater',
+  smochi_popstar: 'smochi_outfit_popstar',
+};
+
+export function getRarityBadgeStyle(rarity: WardrobeRarity): string {
+  switch (rarity) {
+    case 'Common':
+      return 'bg-[#1E3A5F] border-[#38BDF8]/70 text-[#BAE6FD]';
+    case 'Rare':
+      return 'bg-[#064E3B] border-[#34D399] text-[#A7F3D0]';
+    case 'Epic':
+      return 'bg-[#4C1D95] border-[#C084FC] text-[#F3E8FF]';
+    case 'Legendary':
+      return 'bg-[#78350F] border-[#FACC15] text-[#FEF08A]';
+    case 'Mythic':
+      return 'bg-gradient-to-r from-[#EC4899] via-[#A855F7] to-[#38BDF8] border-[#FDE047] text-white';
+  }
+}
