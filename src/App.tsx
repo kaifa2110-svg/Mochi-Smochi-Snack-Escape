@@ -1246,20 +1246,20 @@ export default function App() {
 
       {/* ==================== START SCREEN OVERLAY ==================== */}
       {phase === 'START' && (
-        <div className="relative z-20 h-full w-full flex items-center justify-center p-2.5 sm:p-4 bg-[rgba(10,17,40,0.82)]">
-          <div className="w-full max-w-[520px] bg-[#0F1E36] border-4 border-[#38BDF8] rounded-[28px] p-3.5 sm:p-4 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(56,189,248,0.22)] flex flex-col gap-2 sm:gap-2.5 max-h-[96dvh] overflow-y-auto">
+        <div className="relative z-20 h-full w-full flex items-center justify-center p-1.5 sm:p-3 [@media(max-height:520px)]:p-1.5 bg-[rgba(10,17,40,0.82)]">
+          <div className="w-full max-w-[520px] bg-[#0F1E36] border-3 sm:border-4 border-[#38BDF8] rounded-2xl sm:rounded-[28px] p-2 sm:p-3.5 [@media(max-height:520px)]:p-2 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(56,189,248,0.22)] flex flex-col gap-1 sm:gap-2 [@media(max-height:520px)]:gap-1 max-h-[98dvh] overflow-y-auto">
             {/* Top Meta Row: Streak + Reddit Rank + Best + Mute */}
-            <div className="flex items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#EC4899] rounded-2xl px-2 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
-                  <Flame className="w-3.5 h-3.5 text-[#EC4899] fill-[#EC4899]" />
+            <div className="flex items-center justify-between gap-1">
+              <div className="flex items-center gap-1 flex-wrap">
+                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#EC4899] rounded-xl sm:rounded-2xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-white tabular-nums">
+                  <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#EC4899] fill-[#EC4899]" />
                   {saved.streak}d
                 </span>
-                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FF4500] rounded-2xl px-2 py-0.5 text-[11px] font-extrabold text-[#FDBA74]">
+                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FF4500] rounded-xl sm:rounded-2xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#FDBA74]">
                   ⬆️ {menuRank.title}
                 </span>
-                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FACC15] rounded-2xl px-2 py-0.5 text-[11px] font-extrabold text-[#FACC15] tabular-nums">
-                  <Trophy className="w-3.5 h-3.5 text-[#FACC15]" />
+                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FACC15] rounded-xl sm:rounded-2xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#FACC15] tabular-nums">
+                  <Trophy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
                   {saved.highScore.toLocaleString()}
                 </span>
               </div>
@@ -1268,62 +1268,72 @@ export default function App() {
                 type="button"
                 onClick={handleToggleMute}
                 aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-                className="p-1.5 sm:p-2 rounded-2xl bg-[#162B4D] hover:bg-[#1E3A63] border-2 border-[#38BDF8] text-[#38BDF8] shadow-[0_2px_0_#060D1A] active:translate-y-0.5 cursor-pointer shrink-0"
+                className="p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[#162B4D] hover:bg-[#1E3A63] border-2 border-[#38BDF8] text-[#38BDF8] shadow-[0_2px_0_#060D1A] active:translate-y-0.5 cursor-pointer shrink-0"
               >
-                {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                {muted ? <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
               </button>
             </div>
 
             {/* Daily Login Reward Banner (+5 Free Shopping Carts) */}
             {dailyRewardBanner && (
-              <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#162B4D] to-[#1E3A68] border-2 border-[#FACC15] rounded-2xl px-3 py-1.5 shadow-[0_3px_0_#060D1A]">
-                <span className="text-[11px] sm:text-xs font-extrabold text-[#FACC15]">
+              <div className="flex items-center justify-between gap-1.5 bg-gradient-to-r from-[#162B4D] to-[#1E3A68] border-2 border-[#FACC15] rounded-xl px-2.5 py-0.5 sm:py-1 shadow-[0_2px_0_#060D1A]">
+                <span className="text-[10px] sm:text-xs font-extrabold text-[#FACC15] truncate">
                   🎁 Daily Login Reward: +5 Free Shopping Carts!
                 </span>
                 <button
                   type="button"
                   onClick={() => setDailyRewardBanner(false)}
                   aria-label="Dismiss daily reward banner"
-                  className="p-0.5 rounded-lg bg-[#0F1E36] border border-[#38BDF8] text-white cursor-pointer"
+                  className="p-0.5 rounded-lg bg-[#0F1E36] border border-[#38BDF8] text-white cursor-pointer shrink-0"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </button>
               </div>
             )}
 
             {/* Title Banner */}
-            <div className="text-center bg-gradient-to-b from-[#1A3560] to-[#112442] border-3 border-[#38BDF8] rounded-2xl px-3 py-2 shadow-[0_4px_0_#060D1A]">
-              <h1 className="font-display font-bold text-xl sm:text-[26px] leading-tight text-white drop-shadow-[0_2px_0_#060D1A]">
+            <div className="text-center bg-gradient-to-b from-[#1A3560] to-[#112442] border-2 sm:border-3 border-[#38BDF8] rounded-xl sm:rounded-2xl px-2.5 py-1 sm:px-3 sm:py-2 [@media(max-height:520px)]:py-1 shadow-[0_3px_0_#060D1A]">
+              <h1 className="font-display font-bold text-base sm:text-2xl [@media(max-height:520px)]:text-base leading-tight text-white drop-shadow-[0_2px_0_#060D1A]">
                 Mochi &amp; Smochi: <span className="text-[#FACC15]">Snack Escape!</span>
               </h1>
-              <p className="text-[11px] sm:text-xs font-extrabold text-[#BAE6FD] mt-0.5">
+              <p className="text-[10px] sm:text-xs [@media(max-height:520px)]:text-[10px] font-extrabold text-[#BAE6FD] leading-tight">
                 3-Lane Cozy House Dash — Don&apos;t Get Bonked!
               </p>
             </div>
 
+            {/* Primary CTA: Big Green TAP TO RUN! directly below Title Banner */}
+            <button
+              type="button"
+              onClick={handlePlayStoryCutscene}
+              className="w-full py-1.5 sm:py-2.5 [@media(max-height:520px)]:py-1.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#059669] border-2 sm:border-3 border-[#FACC15] shadow-[0_4px_0_#064E3B] sm:shadow-[0_5px_0_#064E3B] active:translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2 font-display font-bold text-base sm:text-xl [@media(max-height:520px)]:text-base text-white tracking-wide cursor-pointer"
+            >
+              <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
+              TAP TO RUN!
+            </button>
+
             {/* Wallet + Daily Seed Status Bar */}
-            <div className="flex flex-col gap-1.5 bg-[#162B4D] border-2 border-[#38BDF8]/80 rounded-2xl px-2.5 py-2 shadow-[0_3px_0_#060D1A]">
-              <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border-2 border-[#FACC15] rounded-xl px-2 py-0.5 text-xs font-extrabold text-[#FACC15] tabular-nums">
+            <div className="flex flex-col gap-1 bg-[#162B4D] border-2 border-[#38BDF8]/80 rounded-xl sm:rounded-2xl px-2 py-1 sm:px-2.5 sm:py-1.5 shadow-[0_2px_0_#060D1A]">
+              <div className="flex items-center justify-between gap-1 flex-wrap">
+                <div className="flex items-center gap-1 flex-wrap">
+                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#FACC15] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-extrabold text-[#FACC15] tabular-nums">
                     🪙 {saved.foodPointsWallet.toLocaleString()} FP
                   </span>
-                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border-2 border-[#38BDF8] rounded-xl px-2 py-0.5 text-xs font-extrabold text-[#BAE6FD] tabular-nums">
+                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#38BDF8] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-extrabold text-[#BAE6FD] tabular-nums">
                     🛒 x{saved.ownedCarts}
                   </span>
-                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border-2 border-[#EC4899] rounded-xl px-2 py-0.5 text-xs font-extrabold text-[#FBCFE8] tabular-nums">
+                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#EC4899] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-extrabold text-[#FBCFE8] tabular-nums">
                     🔨 x{saved.ownedHammers}
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#38BDF8]/60 rounded-xl px-2 py-0.5 text-[10px] font-extrabold text-[#BAE6FD]">
+                <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#38BDF8]/60 rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-[#BAE6FD]">
                   📅 Seed #{todayChallenge.seedNumber}
                 </span>
               </div>
 
               {/* Compact Today's Reddit Daily Seed Pill */}
               <div
-                className={`flex items-center justify-between gap-2 rounded-xl px-2.5 py-1 border ${
+                className={`flex items-center justify-between gap-1.5 rounded-lg sm:rounded-xl px-2 py-0.5 border ${
                   dailyChallengeDoneToday
                     ? 'bg-[#064E3B]/80 border-[#10B981] text-[#A7F3D0]'
                     : canClaimDailyChallenge
@@ -1331,10 +1341,10 @@ export default function App() {
                       : 'bg-[#0A1426] border-[#FACC15]/80 text-[#FDE047]'
                 }`}
               >
-                <span className="text-[11px] font-extrabold truncate">
-                  📅 Seed #{todayChallenge.seedNumber}: {todayChallenge.headline} — 25k Score &amp; 25 Treats
+                <span className="text-[10px] sm:text-[11px] font-extrabold truncate">
+                  📅 Seed #{todayChallenge.seedNumber}: {todayChallenge.headline} — 25k &amp; 25 Treats
                 </span>
-                <span className="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#162B4D] border border-current whitespace-nowrap">
+                <span className="shrink-0 text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#162B4D] border border-current whitespace-nowrap">
                   {dailyChallengeDoneToday
                     ? '✅ Claimed'
                     : canClaimDailyChallenge
@@ -1345,23 +1355,23 @@ export default function App() {
             </div>
 
             {/* Character Select Cards */}
-            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
               {/* Mochi Card */}
               <button
                 type="button"
                 onClick={() => handleSelectChar('mochi')}
-                className={`text-left rounded-2xl border-3 p-2 transition-transform cursor-pointer flex flex-col items-center ${
+                className={`text-left rounded-xl sm:rounded-2xl border-2 sm:border-3 p-1.5 sm:p-2 [@media(max-height:520px)]:p-1.5 transition-transform cursor-pointer flex flex-col items-center ${
                   saved.selectedChar === 'mochi'
-                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-3 ring-[#38BDF8]/70 shadow-[0_5px_0_#060D1A] -translate-y-0.5'
-                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_3px_0_#060D1A]'
+                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-2 sm:ring-3 ring-[#38BDF8]/70 shadow-[0_3px_0_#060D1A]'
+                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_2px_0_#060D1A]'
                 }`}
               >
-                <div className="w-full flex items-center justify-between mb-0.5">
-                  <span className="font-display font-bold text-sm sm:text-base text-white">
+                <div className="w-full flex items-center justify-between gap-1 mb-0.5">
+                  <span className="font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white">
                     Mochi
                   </span>
                   <span
-                    className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                    className={`text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full border ${
                       saved.selectedChar === 'mochi'
                         ? 'bg-[#FACC15] border-[#0A1128] text-[#0A1128]'
                         : 'bg-[#0A1426] border-[#38BDF8]/60 text-[#BAE6FD]'
@@ -1372,14 +1382,15 @@ export default function App() {
                 </div>
                 <Plush3DPortrait
                   character="mochi"
-                  size={96}
+                  size={88}
+                  className="!w-13 !h-13 sm:!w-20 sm:!h-20 [@media(max-height:520px)]:!w-12 [@media(max-height:520px)]:!h-12"
                   mood="happy"
                   waving={saved.selectedChar === 'mochi'}
                   outfitId={saved.equippedMochiOutfit}
                   hatId={saved.equippedMochiHat}
                   shoesId={saved.equippedMochiShoes}
                 />
-                <p className="text-[10px] sm:text-[11px] leading-snug font-bold text-[#E2E8F0] text-center mt-0.5">
+                <p className="text-[9px] sm:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-bold text-[#E2E8F0] text-center mt-0.5 [@media(max-height:520px)]:line-clamp-1 line-clamp-2">
                   Ate Smochi&apos;s secret strawberry cake! Smochi is chasing him with a wooden bat!
                 </p>
               </button>
@@ -1388,18 +1399,18 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleSelectChar('smochi')}
-                className={`text-left rounded-2xl border-3 p-2 transition-transform cursor-pointer flex flex-col items-center ${
+                className={`text-left rounded-xl sm:rounded-2xl border-2 sm:border-3 p-1.5 sm:p-2 [@media(max-height:520px)]:p-1.5 transition-transform cursor-pointer flex flex-col items-center ${
                   saved.selectedChar === 'smochi'
-                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-3 ring-[#EC4899]/70 shadow-[0_5px_0_#060D1A] -translate-y-0.5'
-                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_3px_0_#060D1A]'
+                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-2 sm:ring-3 ring-[#EC4899]/70 shadow-[0_3px_0_#060D1A]'
+                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_2px_0_#060D1A]'
                 }`}
               >
-                <div className="w-full flex items-center justify-between mb-0.5">
-                  <span className="font-display font-bold text-sm sm:text-base text-white">
+                <div className="w-full flex items-center justify-between gap-1 mb-0.5">
+                  <span className="font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white">
                     Smochi
                   </span>
                   <span
-                    className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                    className={`text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full border ${
                       saved.selectedChar === 'smochi'
                         ? 'bg-[#FACC15] border-[#0A1128] text-[#0A1128]'
                         : 'bg-[#0A1426] border-[#38BDF8]/60 text-[#BAE6FD]'
@@ -1410,81 +1421,71 @@ export default function App() {
                 </div>
                 <Plush3DPortrait
                   character="smochi"
-                  size={96}
+                  size={88}
+                  className="!w-13 !h-13 sm:!w-20 sm:!h-20 [@media(max-height:520px)]:!w-12 [@media(max-height:520px)]:!h-12"
                   mood="happy"
                   waving={saved.selectedChar === 'smochi'}
                   outfitId={saved.equippedSmochiOutfit}
                   hatId={saved.equippedSmochiHat}
                   shoesId={saved.equippedSmochiShoes}
                 />
-                <p className="text-[10px] sm:text-[11px] leading-snug font-bold text-[#E2E8F0] text-center mt-0.5">
+                <p className="text-[9px] sm:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-bold text-[#E2E8F0] text-center mt-0.5 [@media(max-height:520px)]:line-clamp-1 line-clamp-2">
                   Drank Mochi&apos;s last boba tea! Mochi is chasing her with a plushie bat!
                 </p>
               </button>
             </div>
 
-            {/* Primary Center Action Row: Prominent SHOP + Dedicated 🏆 REWARDS + Big TAP TO RUN */}
-            <div className="flex flex-col gap-2">
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => openUnifiedShop()}
-                  className="py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#FACC15] via-[#A855F7] to-[#6D28D9] border-3 border-[#FDE047] shadow-[0_5px_0_#3B0764,0_0_16px_rgba(250,204,21,0.34)] active:translate-y-0.5 flex items-center justify-center gap-2 font-display font-bold text-sm sm:text-base text-white cursor-pointer"
-                >
-                  <ShoppingBag className="w-5 h-5 text-[#FDE047] shrink-0" />
-                  <span className="leading-tight text-left drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
-                    🛍️ SHOP
-                    <span className="block text-[10px] font-extrabold text-[#FEF08A]">
-                      Outfits, Hats &amp; Shoes
-                    </span>
+            {/* Secondary Action Row: Prominent SHOP + Dedicated 🏆 REWARDS */}
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => openUnifiedShop()}
+                className="py-1.5 sm:py-2 [@media(max-height:520px)]:py-1.5 px-2.5 sm:px-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FACC15] via-[#A855F7] to-[#6D28D9] border-2 sm:border-3 border-[#FDE047] shadow-[0_3px_0_#3B0764] sm:shadow-[0_4px_0_#3B0764] active:translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2 font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-[#FDE047] shrink-0" />
+                <span className="leading-tight text-left drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
+                  🛍️ SHOP
+                  <span className="block text-[9px] sm:text-[10px] font-extrabold text-[#FEF08A]">
+                    Outfits, Hats &amp; Shoes
                   </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playClick();
-                    setRewardFeedback(null);
-                    setCopiedFlex(false);
-                    setRewardsTab(
-                      canClaimDailyChallenge
-                        ? 'daily'
-                        : canClaimDailyLadder
-                          ? 'streak'
-                          : claimableWeeklyCount > 0
-                            ? 'weekly'
-                            : 'daily',
-                    );
-                    setRewardsOpen(true);
-                  }}
-                  className="relative py-2.5 px-3 rounded-2xl bg-gradient-to-r from-[#FF4500] via-[#F97316] to-[#F59E0B] border-3 border-[#FDE047] shadow-[0_5px_0_#7C2D12,0_0_18px_rgba(249,115,22,0.42)] active:translate-y-0.5 flex items-center justify-center gap-2 font-display font-bold text-sm sm:text-base text-white cursor-pointer"
-                >
-                  <Trophy className="w-5 h-5 text-[#FEF08A] shrink-0" />
-                  <span className="leading-tight text-left drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
-                    🏆 REWARDS
-                    <span className="block text-[10px] font-extrabold text-[#FEF08A]">
-                      Daily, Streak &amp; Quests
-                    </span>
-                  </span>
-                  {claimableRewardsCount > 0 && (
-                    <span className="absolute -top-2 -right-1.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FACC15] border-2 border-[#0A1128] text-[#0A1128] text-xs font-extrabold shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-bounce">
-                      !
-                    </span>
-                  )}
-                </button>
-              </div>
+                </span>
+              </button>
 
               <button
                 type="button"
-                onClick={handlePlayStoryCutscene}
-                className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#059669] border-3 border-[#FACC15] shadow-[0_6px_0_#064E3B] active:translate-y-1 active:shadow-[0_2px_0_#064E3B] flex items-center justify-center gap-2 font-display font-bold text-xl text-white tracking-wide cursor-pointer"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setRewardFeedback(null);
+                  setCopiedFlex(false);
+                  setRewardsTab(
+                    canClaimDailyChallenge
+                      ? 'daily'
+                      : canClaimDailyLadder
+                        ? 'streak'
+                        : claimableWeeklyCount > 0
+                          ? 'weekly'
+                          : 'daily',
+                  );
+                  setRewardsOpen(true);
+                }}
+                className="relative py-1.5 sm:py-2 [@media(max-height:520px)]:py-1.5 px-2.5 sm:px-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FF4500] via-[#F97316] to-[#F59E0B] border-2 sm:border-3 border-[#FDE047] shadow-[0_3px_0_#7C2D12] sm:shadow-[0_4px_0_#7C2D12] active:translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2 font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white cursor-pointer"
               >
-                <Play className="w-6 h-6 fill-white" />
-                TAP TO RUN!
+                <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-[#FEF08A] shrink-0" />
+                <span className="leading-tight text-left drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
+                  🏆 REWARDS
+                  <span className="block text-[9px] sm:text-[10px] font-extrabold text-[#FEF08A]">
+                    Daily, Streak &amp; Quests
+                  </span>
+                </span>
+                {claimableRewardsCount > 0 && (
+                  <span className="absolute -top-1.5 -right-1 inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FACC15] border-2 border-[#0A1128] text-[#0A1128] text-[10px] sm:text-xs font-extrabold shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-pulse">
+                    !
+                  </span>
+                )}
               </button>
             </div>
 
-            <p className="text-center text-[10px] sm:text-[11px] font-extrabold text-[#93C5FD]">
+            <p className="text-center text-[9px] sm:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-extrabold text-[#93C5FD]">
               Swipe or Arrow Keys / WASD: Switch Lanes · Jump · Slide under Laundry &amp; Pots
             </p>
           </div>
