@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import {
   Check,
   Copy,
@@ -546,32 +547,55 @@ export default function App() {
     setPhase('PLAYING');
   }, [recordRunDay]);
 
-  const handlePlayStoryCutscene = useCallback(() => {
-    if (bonkTimerRef.current) {
-      window.clearTimeout(bonkTimerRef.current);
-      bonkTimerRef.current = null;
-    }
-    if (milestoneTimerRef.current) {
-      window.clearTimeout(milestoneTimerRef.current);
-      milestoneTimerRef.current = null;
-    }
-    soundEngine.stopMusic();
-    soundEngine.cancelCutsceneVoice();
-    soundEngine.setMusicMode('normal');
-    soundEngine.setMusicSpeed(1);
-    setOutfitsOpen(false);
-    setRewardsOpen(false);
-    setDailyRewardBanner(false);
-    setPopups([]);
-    setMilestoneToast(null);
-    setStats(INITIAL_STATS);
-    setFinalStats(INITIAL_STATS);
-    setIsNewBest(false);
-    setCopiedScore(false);
-    soundEngine.playClick();
-    setCutsceneInfo({ beat: 'sneak', secondsLeft: 10, progress: 0 });
-    setPhase('CUTSCENE');
-  }, []);
+  const handlePlayStoryCutscene = useCallback(
+    async (e?: ReactMouseEvent<HTMLButtonElement>) => {
+      const nativeEvent = e?.nativeEvent;
+      try {
+        const clickEvent =
+          nativeEvent ?? (e as unknown as globalThis.MouseEvent | undefined);
+        if (clickEvent) {
+          const { requestExpandedMode } = await import('@devvit/web/client');
+          await requestExpandedMode(clickEvent, 'game');
+        } else if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen?.();
+        }
+      } catch {
+        try {
+          if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen?.();
+          }
+        } catch {
+          // Ignore fullscreen fallback errors if blocked by browser or iframe policy
+        }
+      }
+
+      if (bonkTimerRef.current) {
+        window.clearTimeout(bonkTimerRef.current);
+        bonkTimerRef.current = null;
+      }
+      if (milestoneTimerRef.current) {
+        window.clearTimeout(milestoneTimerRef.current);
+        milestoneTimerRef.current = null;
+      }
+      soundEngine.stopMusic();
+      soundEngine.cancelCutsceneVoice();
+      soundEngine.setMusicMode('normal');
+      soundEngine.setMusicSpeed(1);
+      setOutfitsOpen(false);
+      setRewardsOpen(false);
+      setDailyRewardBanner(false);
+      setPopups([]);
+      setMilestoneToast(null);
+      setStats(INITIAL_STATS);
+      setFinalStats(INITIAL_STATS);
+      setIsNewBest(false);
+      setCopiedScore(false);
+      soundEngine.playClick();
+      setCutsceneInfo({ beat: 'sneak', secondsLeft: 10, progress: 0 });
+      setPhase('CUTSCENE');
+    },
+    [],
+  );
 
   const handleCutsceneUpdate = useCallback(
     (info: { beat: CutsceneBeat; secondsLeft: number; progress: number }) => {
