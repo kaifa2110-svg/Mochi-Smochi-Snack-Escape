@@ -64,8 +64,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center p-5 overflow-hidden transition-opacity duration-400 ${
-        fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      className={`fixed inset-0 z-50 pointer-events-none flex flex-col items-center justify-center p-5 overflow-hidden transition-opacity duration-400 ${
+        fading ? 'opacity-0' : 'opacity-100'
       }`}
       style={{
         background: 'linear-gradient(160deg, #0A1128 0%, #1B263B 54%, #274C77 100%)',
@@ -75,7 +75,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       <button
         type="button"
         onClick={handleSkip}
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 px-4 py-2 rounded-xl bg-[#0F1E36]/90 border-2 border-[#38BDF8] text-[#BAE6FD] hover:text-white hover:bg-[#162B4D] font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#060D1A] active:translate-y-0.5 cursor-pointer transition-colors"
+        className="pointer-events-auto absolute top-4 right-4 sm:top-6 sm:right-6 z-20 px-4 py-2 rounded-xl bg-[#0F1E36]/90 border-2 border-[#38BDF8] text-[#BAE6FD] hover:text-white hover:bg-[#162B4D] font-display font-bold text-xs sm:text-sm shadow-[0_3px_0_#060D1A] active:translate-y-0.5 cursor-pointer transition-colors"
       >
         Tap to Skip →
       </button>

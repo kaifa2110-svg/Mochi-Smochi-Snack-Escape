@@ -568,9 +568,11 @@ export default function App() {
       window.clearTimeout(milestoneTimerRef.current);
       milestoneTimerRef.current = null;
     }
+    setShowSplash(false);
     setOutfitsOpen(false);
     setRewardsOpen(false);
     setDailyRewardBanner(false);
+    soundEngine.cancelCutsceneVoice();
     soundEngine.playChime();
     soundEngine.setMusicMode('normal');
     soundEngine.setMusicSpeed(1);
@@ -598,6 +600,7 @@ export default function App() {
     soundEngine.cancelCutsceneVoice();
     soundEngine.setMusicMode('normal');
     soundEngine.setMusicSpeed(1);
+    setShowSplash(false);
     setOutfitsOpen(false);
     setRewardsOpen(false);
     setDailyRewardBanner(false);
@@ -618,11 +621,14 @@ export default function App() {
       const alreadyExpanded = isExpandedGameMode();
       const devvitGlobal = getDevvitGlobal();
 
-      if (!alreadyExpanded && nativeEvent) {
+      setShowSplash(false);
+      soundEngine.cancelCutsceneVoice();
+
+      if (devvitGlobal && !alreadyExpanded && nativeEvent) {
         try {
           const { requestExpandedMode } = await import('@devvit/web/client');
           await requestExpandedMode(nativeEvent, 'game');
-          const gameEntry = devvitGlobal?.entrypoints?.game;
+          const gameEntry = devvitGlobal.entrypoints?.game;
           if (gameEntry) {
             try {
               const entryPath = new URL(gameEntry, window.location.href).pathname;
@@ -638,9 +644,9 @@ export default function App() {
         }
       }
 
-      handlePlayStoryCutscene();
+      handleStartRun();
     },
-    [handlePlayStoryCutscene],
+    [handleStartRun],
   );
 
   useEffect(() => {
