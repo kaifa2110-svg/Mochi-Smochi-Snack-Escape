@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import {
   Check,
   Copy,
@@ -312,6 +313,41 @@ interface PopupItem {
   text: string;
 }
 
+interface DevvitRuntimeGlobal {
+  webViewMode?: number | string;
+  entrypoints?: Record<string, string>;
+  context?: unknown;
+}
+
+function getDevvitGlobal(): DevvitRuntimeGlobal | undefined {
+  return (globalThis as { devvit?: DevvitRuntimeGlobal }).devvit;
+}
+
+function isExpandedGameMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.toLowerCase();
+  if (path.includes('game.html') || path.endsWith('/game')) {
+    return true;
+  }
+  const devvitGlobal = getDevvitGlobal();
+  if (devvitGlobal) {
+    if (
+      devvitGlobal.webViewMode === 2 ||
+      devvitGlobal.webViewMode === 'IMMERSIVE_MODE' ||
+      devvitGlobal.webViewMode === 'expanded'
+    ) {
+      return true;
+    }
+    const isMobileViewport =
+      window.innerWidth <= 768 ||
+      Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+    if (isMobileViewport && window.innerHeight > 520) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export default function App() {
   const initialLoadRef = useRef<{ progress: SavedProgress; claimedDailyReward: boolean } | null>(
     null,
@@ -320,6 +356,7 @@ export default function App() {
     initialLoadRef.current = loadProgress();
   }
 
+  const [initialExpandedMode] = useState<boolean>(() => isExpandedGameMode());
   const [saved, setSaved] = useState<SavedProgress>(initialLoadRef.current.progress);
   const [dailyRewardBanner, setDailyRewardBanner] = useState<boolean>(
     initialLoadRef.current.claimedDailyReward,
@@ -334,8 +371,10 @@ export default function App() {
   const [copiedFlex, setCopiedFlex] = useState(false);
   const [rewardFeedback, setRewardFeedback] = useState<string | null>(null);
   const [shopFeedback, setShopFeedback] = useState<string | null>(null);
-  const [showSplash, setShowSplash] = useState(true);
-  const [phase, setPhase] = useState<GamePhase>('START');
+  const [showSplash, setShowSplash] = useState(() => !isExpandedGameMode());
+  const [phase, setPhase] = useState<GamePhase>(() =>
+    isExpandedGameMode() ? 'PLAYING' : 'START',
+  );
   const [stats, setStats] = useState<RunStats>(INITIAL_STATS);
   const [finalStats, setFinalStats] = useState<RunStats>(INITIAL_STATS);
   const [isNewBest, setIsNewBest] = useState(false);
@@ -572,6 +611,54 @@ export default function App() {
     setCutsceneInfo({ beat: 'sneak', secondsLeft: 10, progress: 0 });
     setPhase('CUTSCENE');
   }, []);
+
+  const handleTapToRun = useCallback(
+    async (e?: ReactMouseEvent<HTMLButtonElement>) => {
+      const nativeEvent = e?.nativeEvent;
+      const alreadyExpanded = isExpandedGameMode();
+      const devvitGlobal = getDevvitGlobal();
+
+      if (!alreadyExpanded && nativeEvent) {
+        try {
+          const { requestExpandedMode } = await import('@devvit/web/client');
+          await requestExpandedMode(nativeEvent, 'game');
+          const gameEntry = devvitGlobal?.entrypoints?.game;
+          if (gameEntry) {
+            try {
+              const entryPath = new URL(gameEntry, window.location.href).pathname;
+              if (entryPath !== window.location.pathname) {
+                return;
+              }
+            } catch {
+              return;
+            }
+          }
+        } catch {
+          // Fallback to starting directly if already expanded or outside Reddit
+        }
+      }
+
+      handlePlayStoryCutscene();
+    },
+    [handlePlayStoryCutscene],
+  );
+
+  useEffect(() => {
+    if (!initialExpandedMode) return;
+    recordRunDay();
+    soundEngine.setMusicMode('normal');
+    soundEngine.setMusicSpeed(1);
+    soundEngine.startMusic();
+    const unlockAudioOnFirstGesture = () => {
+      soundEngine.startMusic();
+    };
+    window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { once: true });
+    window.addEventListener('keydown', unlockAudioOnFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+      window.removeEventListener('keydown', unlockAudioOnFirstGesture);
+    };
+  }, [initialExpandedMode, recordRunDay]);
 
   const handleCutsceneUpdate = useCallback(
     (info: { beat: CutsceneBeat; secondsLeft: number; progress: number }) => {
@@ -1161,7 +1248,7 @@ export default function App() {
       style={{ touchAction: 'none', overscrollBehavior: 'none', userSelect: 'none' }}
     >
       {/* ==================== FULL-BLEED 3D SUBWAY SURFERS RUNNER ==================== */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 w-full h-full">
         <SubwaySurfers3DEngine
           playerChar={saved.selectedChar}
           mochiOutfit={saved.equippedMochiOutfit}
@@ -1307,7 +1394,7 @@ export default function App() {
             {/* Primary CTA: Big Green TAP TO RUN! directly below Title Banner */}
             <button
               type="button"
-              onClick={handlePlayStoryCutscene}
+              onClick={handleTapToRun}
               className="w-full py-1.5 min-[769px]:py-2.5 [@media(max-height:520px)]:py-1.5 px-3 min-[769px]:px-4 rounded-xl min-[769px]:rounded-2xl bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#059669] border-2 min-[769px]:border-3 border-[#FACC15] shadow-[0_4px_0_#064E3B] min-[769px]:shadow-[0_6px_0_#064E3B] active:translate-y-0.5 flex items-center justify-center gap-1.5 min-[769px]:gap-2 font-display font-bold text-base min-[769px]:text-xl [@media(max-height:520px)]:text-base text-white tracking-wide cursor-pointer"
             >
               <Play className="w-4 h-4 min-[769px]:w-6 min-[769px]:h-6 fill-white" />

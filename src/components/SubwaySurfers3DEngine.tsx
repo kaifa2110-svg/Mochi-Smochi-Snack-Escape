@@ -1567,6 +1567,8 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
     renderer.domElement.style.userSelect = 'none';
     renderer.domElement.style.webkitUserSelect = 'none';
     renderer.domElement.style.display = 'block';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
     container.appendChild(renderer.domElement);
 
     const preventTouchScroll = (ev: TouchEvent) => {
@@ -1879,7 +1881,7 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
       pendingStoreRoom: false,
       spookyTimer: 0,
       activeZone: 0,
-      lastPhase: propsRef.current.phase,
+      lastPhase: 'START' as GamePhase,
       runFoodPoints: 0,
       activeRide: null as RideKind | null,
       rideTimer: 0,
@@ -2615,17 +2617,19 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
       };
     }
 
-    const ro = new ResizeObserver(() => {
+    const handleResize = () => {
       if (!container) return;
-      const nw = container.clientWidth;
-      const nh = container.clientHeight;
+      const nw = container.clientWidth || window.innerWidth;
+      const nh = container.clientHeight || window.innerHeight;
       if (nw > 0 && nh > 0) {
         camera.aspect = nw / nh;
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh);
       }
-    });
+    };
+    const ro = new ResizeObserver(handleResize);
     ro.observe(container);
+    window.addEventListener('resize', handleResize);
 
     if (!isSoftwareGl) renderer.compile(scene, camera);
 
@@ -4451,6 +4455,7 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       ro.disconnect();
+      window.removeEventListener('resize', handleResize);
       clearEntities();
       obstaclePool.forEach((arr) => arr.forEach((g) => disposeObject3D(g)));
       treatPool.forEach((arr) => arr.forEach((g) => disposeObject3D(g)));
