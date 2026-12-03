@@ -1156,7 +1156,10 @@ export default function App() {
   ).length;
 
   return (
-    <div className="relative h-[100dvh] w-[100vw] max-w-full overflow-hidden bg-[#0A1128] select-none">
+    <div
+      className="game-touch-lock relative h-[100dvh] w-[100vw] max-w-full overflow-hidden bg-[#0A1128] select-none touch-none overscroll-none"
+      style={{ touchAction: 'none', overscrollBehavior: 'none', userSelect: 'none' }}
+    >
       {/* ==================== FULL-BLEED 3D SUBWAY SURFERS RUNNER ==================== */}
       <div className="absolute inset-0">
         <SubwaySurfers3DEngine
@@ -1246,20 +1249,20 @@ export default function App() {
 
       {/* ==================== START SCREEN OVERLAY ==================== */}
       {phase === 'START' && (
-        <div className="relative z-20 h-full w-full flex items-center justify-center p-1.5 sm:p-3 [@media(max-height:520px)]:p-1.5 bg-[rgba(10,17,40,0.82)]">
-          <div className="w-full max-w-[520px] bg-[#0F1E36] border-3 sm:border-4 border-[#38BDF8] rounded-2xl sm:rounded-[28px] p-2 sm:p-3.5 [@media(max-height:520px)]:p-2 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(56,189,248,0.22)] flex flex-col gap-1 sm:gap-2 [@media(max-height:520px)]:gap-1 max-h-[98dvh] overflow-y-auto">
+        <div className="relative z-20 h-full w-full flex items-center justify-center p-1.5 min-[769px]:p-4 [@media(max-height:520px)]:p-1.5 bg-[rgba(10,17,40,0.82)]">
+          <div className="w-full max-w-[520px] bg-[#0F1E36] border-3 min-[769px]:border-4 border-[#38BDF8] rounded-2xl min-[769px]:rounded-[28px] p-2 min-[769px]:p-4 [@media(max-height:520px)]:p-1.5 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(56,189,248,0.22)] flex flex-col gap-1 min-[769px]:gap-2.5 [@media(max-height:520px)]:gap-1 max-h-[98dvh] overflow-y-auto touch-pan-y overscroll-contain">
             {/* Top Meta Row: Streak + Reddit Rank + Best + Mute */}
-            <div className="flex items-center justify-between gap-1">
-              <div className="flex items-center gap-1 flex-wrap">
-                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#EC4899] rounded-xl sm:rounded-2xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-white tabular-nums">
-                  <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#EC4899] fill-[#EC4899]" />
+            <div className="flex items-center justify-between gap-1 min-[769px]:gap-1.5">
+              <div className="flex items-center gap-1 min-[769px]:gap-1.5 flex-wrap">
+                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#EC4899] rounded-xl min-[769px]:rounded-2xl px-1.5 min-[769px]:px-2 py-0.5 text-[10px] min-[769px]:text-[11px] font-extrabold text-white tabular-nums">
+                  <Flame className="w-3 h-3 min-[769px]:w-3.5 min-[769px]:h-3.5 text-[#EC4899] fill-[#EC4899]" />
                   {saved.streak}d
                 </span>
-                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FF4500] rounded-xl sm:rounded-2xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#FDBA74]">
+                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FF4500] rounded-xl min-[769px]:rounded-2xl px-1.5 min-[769px]:px-2 py-0.5 text-[10px] min-[769px]:text-[11px] font-extrabold text-[#FDBA74]">
                   ⬆️ {menuRank.title}
                 </span>
-                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FACC15] rounded-xl sm:rounded-2xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-[#FACC15] tabular-nums">
-                  <Trophy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FACC15]" />
+                <span className="inline-flex items-center gap-1 bg-[#162B4D] border-2 border-[#FACC15] rounded-xl min-[769px]:rounded-2xl px-1.5 min-[769px]:px-2 py-0.5 text-[10px] min-[769px]:text-[11px] font-extrabold text-[#FACC15] tabular-nums">
+                  <Trophy className="w-3 h-3 min-[769px]:w-3.5 min-[769px]:h-3.5 text-[#FACC15]" />
                   {saved.highScore.toLocaleString()}
                 </span>
               </div>
@@ -1268,16 +1271,16 @@ export default function App() {
                 type="button"
                 onClick={handleToggleMute}
                 aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-                className="p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[#162B4D] hover:bg-[#1E3A63] border-2 border-[#38BDF8] text-[#38BDF8] shadow-[0_2px_0_#060D1A] active:translate-y-0.5 cursor-pointer shrink-0"
+                className="p-1 min-[769px]:p-2 rounded-xl min-[769px]:rounded-2xl bg-[#162B4D] hover:bg-[#1E3A63] border-2 border-[#38BDF8] text-[#38BDF8] shadow-[0_2px_0_#060D1A] active:translate-y-0.5 cursor-pointer shrink-0"
               >
-                {muted ? <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+                {muted ? <VolumeX className="w-3.5 h-3.5 min-[769px]:w-4 min-[769px]:h-4" /> : <Volume2 className="w-3.5 h-3.5 min-[769px]:w-4 min-[769px]:h-4" />}
               </button>
             </div>
 
             {/* Daily Login Reward Banner (+5 Free Shopping Carts) */}
             {dailyRewardBanner && (
-              <div className="flex items-center justify-between gap-1.5 bg-gradient-to-r from-[#162B4D] to-[#1E3A68] border-2 border-[#FACC15] rounded-xl px-2.5 py-0.5 sm:py-1 shadow-[0_2px_0_#060D1A]">
-                <span className="text-[10px] sm:text-xs font-extrabold text-[#FACC15] truncate">
+              <div className="flex items-center justify-between gap-1.5 bg-gradient-to-r from-[#162B4D] to-[#1E3A68] border-2 border-[#FACC15] rounded-xl min-[769px]:rounded-2xl px-2.5 min-[769px]:px-3 py-0.5 min-[769px]:py-1.5 shadow-[0_2px_0_#060D1A]">
+                <span className="text-[10px] min-[769px]:text-xs font-extrabold text-[#FACC15] truncate">
                   🎁 Daily Login Reward: +5 Free Shopping Carts!
                 </span>
                 <button
@@ -1286,17 +1289,17 @@ export default function App() {
                   aria-label="Dismiss daily reward banner"
                   className="p-0.5 rounded-lg bg-[#0F1E36] border border-[#38BDF8] text-white cursor-pointer shrink-0"
                 >
-                  <X className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <X className="w-3 h-3 min-[769px]:w-3.5 min-[769px]:h-3.5" />
                 </button>
               </div>
             )}
 
             {/* Title Banner */}
-            <div className="text-center bg-gradient-to-b from-[#1A3560] to-[#112442] border-2 sm:border-3 border-[#38BDF8] rounded-xl sm:rounded-2xl px-2.5 py-1 sm:px-3 sm:py-2 [@media(max-height:520px)]:py-1 shadow-[0_3px_0_#060D1A]">
-              <h1 className="font-display font-bold text-base sm:text-2xl [@media(max-height:520px)]:text-base leading-tight text-white drop-shadow-[0_2px_0_#060D1A]">
+            <div className="text-center bg-gradient-to-b from-[#1A3560] to-[#112442] border-2 min-[769px]:border-3 border-[#38BDF8] rounded-xl min-[769px]:rounded-2xl px-2.5 py-1 min-[769px]:px-3 min-[769px]:py-2 [@media(max-height:520px)]:py-1 shadow-[0_3px_0_#060D1A]">
+              <h1 className="font-display font-bold text-base min-[769px]:text-[26px] [@media(max-height:520px)]:text-base leading-tight text-white drop-shadow-[0_2px_0_#060D1A]">
                 Mochi &amp; Smochi: <span className="text-[#FACC15]">Snack Escape!</span>
               </h1>
-              <p className="text-[10px] sm:text-xs [@media(max-height:520px)]:text-[10px] font-extrabold text-[#BAE6FD] leading-tight">
+              <p className="text-[10px] min-[769px]:text-xs [@media(max-height:520px)]:text-[10px] font-extrabold text-[#BAE6FD] leading-tight min-[769px]:mt-0.5">
                 3-Lane Cozy House Dash — Don&apos;t Get Bonked!
               </p>
             </div>
@@ -1305,35 +1308,35 @@ export default function App() {
             <button
               type="button"
               onClick={handlePlayStoryCutscene}
-              className="w-full py-1.5 sm:py-2.5 [@media(max-height:520px)]:py-1.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#059669] border-2 sm:border-3 border-[#FACC15] shadow-[0_4px_0_#064E3B] sm:shadow-[0_5px_0_#064E3B] active:translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2 font-display font-bold text-base sm:text-xl [@media(max-height:520px)]:text-base text-white tracking-wide cursor-pointer"
+              className="w-full py-1.5 min-[769px]:py-2.5 [@media(max-height:520px)]:py-1.5 px-3 min-[769px]:px-4 rounded-xl min-[769px]:rounded-2xl bg-gradient-to-b from-[#34D399] via-[#10B981] to-[#059669] border-2 min-[769px]:border-3 border-[#FACC15] shadow-[0_4px_0_#064E3B] min-[769px]:shadow-[0_6px_0_#064E3B] active:translate-y-0.5 flex items-center justify-center gap-1.5 min-[769px]:gap-2 font-display font-bold text-base min-[769px]:text-xl [@media(max-height:520px)]:text-base text-white tracking-wide cursor-pointer"
             >
-              <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
+              <Play className="w-4 h-4 min-[769px]:w-6 min-[769px]:h-6 fill-white" />
               TAP TO RUN!
             </button>
 
             {/* Wallet + Daily Seed Status Bar */}
-            <div className="flex flex-col gap-1 bg-[#162B4D] border-2 border-[#38BDF8]/80 rounded-xl sm:rounded-2xl px-2 py-1 sm:px-2.5 sm:py-1.5 shadow-[0_2px_0_#060D1A]">
-              <div className="flex items-center justify-between gap-1 flex-wrap">
-                <div className="flex items-center gap-1 flex-wrap">
-                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#FACC15] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-extrabold text-[#FACC15] tabular-nums">
+            <div className="flex flex-col gap-1 min-[769px]:gap-1.5 bg-[#162B4D] border-2 border-[#38BDF8]/80 rounded-xl min-[769px]:rounded-2xl px-2 py-1 min-[769px]:px-2.5 min-[769px]:py-2 shadow-[0_2px_0_#060D1A]">
+              <div className="flex items-center justify-between gap-1 min-[769px]:gap-1.5 flex-wrap">
+                <div className="flex items-center gap-1 min-[769px]:gap-1.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border min-[769px]:border-2 border-[#FACC15] rounded-lg min-[769px]:rounded-xl px-1.5 min-[769px]:px-2 py-0.5 text-[10px] min-[769px]:text-xs font-extrabold text-[#FACC15] tabular-nums">
                     🪙 {saved.foodPointsWallet.toLocaleString()} FP
                   </span>
-                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#38BDF8] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-extrabold text-[#BAE6FD] tabular-nums">
+                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border min-[769px]:border-2 border-[#38BDF8] rounded-lg min-[769px]:rounded-xl px-1.5 min-[769px]:px-2 py-0.5 text-[10px] min-[769px]:text-xs font-extrabold text-[#BAE6FD] tabular-nums">
                     🛒 x{saved.ownedCarts}
                   </span>
-                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#EC4899] rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-extrabold text-[#FBCFE8] tabular-nums">
+                  <span className="inline-flex items-center gap-1 bg-[#0A1426] border min-[769px]:border-2 border-[#EC4899] rounded-lg min-[769px]:rounded-xl px-1.5 min-[769px]:px-2 py-0.5 text-[10px] min-[769px]:text-xs font-extrabold text-[#FBCFE8] tabular-nums">
                     🔨 x{saved.ownedHammers}
                   </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#38BDF8]/60 rounded-lg sm:rounded-xl px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-[#BAE6FD]">
+                <span className="inline-flex items-center gap-1 bg-[#0A1426] border border-[#38BDF8]/60 rounded-lg min-[769px]:rounded-xl px-1.5 min-[769px]:px-2 py-0.5 text-[9px] min-[769px]:text-[10px] font-extrabold text-[#BAE6FD]">
                   📅 Seed #{todayChallenge.seedNumber}
                 </span>
               </div>
 
               {/* Compact Today's Reddit Daily Seed Pill */}
               <div
-                className={`flex items-center justify-between gap-1.5 rounded-lg sm:rounded-xl px-2 py-0.5 border ${
+                className={`flex items-center justify-between gap-1.5 rounded-lg min-[769px]:rounded-xl px-2 min-[769px]:px-2.5 py-0.5 min-[769px]:py-1 border ${
                   dailyChallengeDoneToday
                     ? 'bg-[#064E3B]/80 border-[#10B981] text-[#A7F3D0]'
                     : canClaimDailyChallenge
@@ -1341,10 +1344,10 @@ export default function App() {
                       : 'bg-[#0A1426] border-[#FACC15]/80 text-[#FDE047]'
                 }`}
               >
-                <span className="text-[10px] sm:text-[11px] font-extrabold truncate">
-                  📅 Seed #{todayChallenge.seedNumber}: {todayChallenge.headline} — 25k &amp; 25 Treats
+                <span className="text-[10px] min-[769px]:text-[11px] font-extrabold truncate">
+                  📅 Seed #{todayChallenge.seedNumber}: {todayChallenge.headline} — 25k Score &amp; 25 Treats
                 </span>
-                <span className="shrink-0 text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#162B4D] border border-current whitespace-nowrap">
+                <span className="shrink-0 text-[9px] min-[769px]:text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#162B4D] border border-current whitespace-nowrap">
                   {dailyChallengeDoneToday
                     ? '✅ Claimed'
                     : canClaimDailyChallenge
@@ -1355,23 +1358,23 @@ export default function App() {
             </div>
 
             {/* Character Select Cards */}
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-2 gap-1.5 min-[769px]:gap-2.5">
               {/* Mochi Card */}
               <button
                 type="button"
                 onClick={() => handleSelectChar('mochi')}
-                className={`text-left rounded-xl sm:rounded-2xl border-2 sm:border-3 p-1.5 sm:p-2 [@media(max-height:520px)]:p-1.5 transition-transform cursor-pointer flex flex-col items-center ${
+                className={`text-left rounded-xl min-[769px]:rounded-2xl border-2 min-[769px]:border-3 p-1.5 min-[769px]:p-2 [@media(max-height:520px)]:p-1.5 transition-transform cursor-pointer flex flex-col items-center ${
                   saved.selectedChar === 'mochi'
-                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-2 sm:ring-3 ring-[#38BDF8]/70 shadow-[0_3px_0_#060D1A]'
-                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_2px_0_#060D1A]'
+                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-2 min-[769px]:ring-3 ring-[#38BDF8]/70 shadow-[0_3px_0_#060D1A] min-[769px]:shadow-[0_5px_0_#060D1A] min-[769px]:-translate-y-0.5'
+                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_2px_0_#060D1A] min-[769px]:shadow-[0_3px_0_#060D1A]'
                 }`}
               >
                 <div className="w-full flex items-center justify-between gap-1 mb-0.5">
-                  <span className="font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white">
+                  <span className="font-display font-bold text-xs min-[769px]:text-base [@media(max-height:520px)]:text-xs text-white">
                     Mochi
                   </span>
                   <span
-                    className={`text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full border ${
+                    className={`text-[9px] min-[769px]:text-[10px] font-extrabold px-1.5 min-[769px]:px-2 py-0.5 rounded-full border ${
                       saved.selectedChar === 'mochi'
                         ? 'bg-[#FACC15] border-[#0A1128] text-[#0A1128]'
                         : 'bg-[#0A1426] border-[#38BDF8]/60 text-[#BAE6FD]'
@@ -1382,15 +1385,15 @@ export default function App() {
                 </div>
                 <Plush3DPortrait
                   character="mochi"
-                  size={88}
-                  className="!w-13 !h-13 sm:!w-20 sm:!h-20 [@media(max-height:520px)]:!w-12 [@media(max-height:520px)]:!h-12"
+                  size={96}
+                  className="!w-13 !h-13 min-[769px]:!w-24 min-[769px]:!h-24 [@media(max-height:520px)]:!w-12 [@media(max-height:520px)]:!h-12"
                   mood="happy"
                   waving={saved.selectedChar === 'mochi'}
                   outfitId={saved.equippedMochiOutfit}
                   hatId={saved.equippedMochiHat}
                   shoesId={saved.equippedMochiShoes}
                 />
-                <p className="text-[9px] sm:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-bold text-[#E2E8F0] text-center mt-0.5 [@media(max-height:520px)]:line-clamp-1 line-clamp-2">
+                <p className="text-[9px] min-[769px]:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight min-[769px]:leading-snug font-bold text-[#E2E8F0] text-center mt-0.5 [@media(max-height:520px)]:line-clamp-1 line-clamp-2 min-[769px]:line-clamp-none">
                   Ate Smochi&apos;s secret strawberry cake! Smochi is chasing him with a wooden bat!
                 </p>
               </button>
@@ -1399,18 +1402,18 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleSelectChar('smochi')}
-                className={`text-left rounded-xl sm:rounded-2xl border-2 sm:border-3 p-1.5 sm:p-2 [@media(max-height:520px)]:p-1.5 transition-transform cursor-pointer flex flex-col items-center ${
+                className={`text-left rounded-xl min-[769px]:rounded-2xl border-2 min-[769px]:border-3 p-1.5 min-[769px]:p-2 [@media(max-height:520px)]:p-1.5 transition-transform cursor-pointer flex flex-col items-center ${
                   saved.selectedChar === 'smochi'
-                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-2 sm:ring-3 ring-[#EC4899]/70 shadow-[0_3px_0_#060D1A]'
-                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_2px_0_#060D1A]'
+                    ? 'bg-gradient-to-b from-[#1D3F73] to-[#13294B] border-[#FACC15] ring-2 min-[769px]:ring-3 ring-[#EC4899]/70 shadow-[0_3px_0_#060D1A] min-[769px]:shadow-[0_5px_0_#060D1A] min-[769px]:-translate-y-0.5'
+                    : 'bg-[#162B4D] border-[#38BDF8]/50 hover:border-[#38BDF8] shadow-[0_2px_0_#060D1A] min-[769px]:shadow-[0_3px_0_#060D1A]'
                 }`}
               >
                 <div className="w-full flex items-center justify-between gap-1 mb-0.5">
-                  <span className="font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white">
+                  <span className="font-display font-bold text-xs min-[769px]:text-base [@media(max-height:520px)]:text-xs text-white">
                     Smochi
                   </span>
                   <span
-                    className={`text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full border ${
+                    className={`text-[9px] min-[769px]:text-[10px] font-extrabold px-1.5 min-[769px]:px-2 py-0.5 rounded-full border ${
                       saved.selectedChar === 'smochi'
                         ? 'bg-[#FACC15] border-[#0A1128] text-[#0A1128]'
                         : 'bg-[#0A1426] border-[#38BDF8]/60 text-[#BAE6FD]'
@@ -1421,31 +1424,31 @@ export default function App() {
                 </div>
                 <Plush3DPortrait
                   character="smochi"
-                  size={88}
-                  className="!w-13 !h-13 sm:!w-20 sm:!h-20 [@media(max-height:520px)]:!w-12 [@media(max-height:520px)]:!h-12"
+                  size={96}
+                  className="!w-13 !h-13 min-[769px]:!w-24 min-[769px]:!h-24 [@media(max-height:520px)]:!w-12 [@media(max-height:520px)]:!h-12"
                   mood="happy"
                   waving={saved.selectedChar === 'smochi'}
                   outfitId={saved.equippedSmochiOutfit}
                   hatId={saved.equippedSmochiHat}
                   shoesId={saved.equippedSmochiShoes}
                 />
-                <p className="text-[9px] sm:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-bold text-[#E2E8F0] text-center mt-0.5 [@media(max-height:520px)]:line-clamp-1 line-clamp-2">
+                <p className="text-[9px] min-[769px]:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight min-[769px]:leading-snug font-bold text-[#E2E8F0] text-center mt-0.5 [@media(max-height:520px)]:line-clamp-1 line-clamp-2 min-[769px]:line-clamp-none">
                   Drank Mochi&apos;s last boba tea! Mochi is chasing her with a plushie bat!
                 </p>
               </button>
             </div>
 
             {/* Secondary Action Row: Prominent SHOP + Dedicated 🏆 REWARDS */}
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-2 gap-1.5 min-[769px]:gap-2">
               <button
                 type="button"
                 onClick={() => openUnifiedShop()}
-                className="py-1.5 sm:py-2 [@media(max-height:520px)]:py-1.5 px-2.5 sm:px-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FACC15] via-[#A855F7] to-[#6D28D9] border-2 sm:border-3 border-[#FDE047] shadow-[0_3px_0_#3B0764] sm:shadow-[0_4px_0_#3B0764] active:translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2 font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white cursor-pointer"
+                className="py-1.5 min-[769px]:py-2.5 [@media(max-height:520px)]:py-1.5 px-2.5 min-[769px]:px-3 rounded-xl min-[769px]:rounded-2xl bg-gradient-to-r from-[#FACC15] via-[#A855F7] to-[#6D28D9] border-2 min-[769px]:border-3 border-[#FDE047] shadow-[0_3px_0_#3B0764] min-[769px]:shadow-[0_5px_0_#3B0764,0_0_16px_rgba(250,204,21,0.34)] active:translate-y-0.5 flex items-center justify-center gap-1.5 min-[769px]:gap-2 font-display font-bold text-xs min-[769px]:text-base [@media(max-height:520px)]:text-xs text-white cursor-pointer"
               >
-                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-[#FDE047] shrink-0" />
+                <ShoppingBag className="w-4 h-4 min-[769px]:w-5 min-[769px]:h-5 text-[#FDE047] shrink-0" />
                 <span className="leading-tight text-left drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
                   🛍️ SHOP
-                  <span className="block text-[9px] sm:text-[10px] font-extrabold text-[#FEF08A]">
+                  <span className="block text-[9px] min-[769px]:text-[10px] font-extrabold text-[#FEF08A]">
                     Outfits, Hats &amp; Shoes
                   </span>
                 </span>
@@ -1468,24 +1471,24 @@ export default function App() {
                   );
                   setRewardsOpen(true);
                 }}
-                className="relative py-1.5 sm:py-2 [@media(max-height:520px)]:py-1.5 px-2.5 sm:px-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FF4500] via-[#F97316] to-[#F59E0B] border-2 sm:border-3 border-[#FDE047] shadow-[0_3px_0_#7C2D12] sm:shadow-[0_4px_0_#7C2D12] active:translate-y-0.5 flex items-center justify-center gap-1.5 sm:gap-2 font-display font-bold text-xs sm:text-base [@media(max-height:520px)]:text-xs text-white cursor-pointer"
+                className="relative py-1.5 min-[769px]:py-2.5 [@media(max-height:520px)]:py-1.5 px-2.5 min-[769px]:px-3 rounded-xl min-[769px]:rounded-2xl bg-gradient-to-r from-[#FF4500] via-[#F97316] to-[#F59E0B] border-2 min-[769px]:border-3 border-[#FDE047] shadow-[0_3px_0_#7C2D12] min-[769px]:shadow-[0_5px_0_#7C2D12,0_0_18px_rgba(249,115,22,0.42)] active:translate-y-0.5 flex items-center justify-center gap-1.5 min-[769px]:gap-2 font-display font-bold text-xs min-[769px]:text-base [@media(max-height:520px)]:text-xs text-white cursor-pointer"
               >
-                <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-[#FEF08A] shrink-0" />
+                <Trophy className="w-4 h-4 min-[769px]:w-5 min-[769px]:h-5 text-[#FEF08A] shrink-0" />
                 <span className="leading-tight text-left drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]">
                   🏆 REWARDS
-                  <span className="block text-[9px] sm:text-[10px] font-extrabold text-[#FEF08A]">
+                  <span className="block text-[9px] min-[769px]:text-[10px] font-extrabold text-[#FEF08A]">
                     Daily, Streak &amp; Quests
                   </span>
                 </span>
                 {claimableRewardsCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1 inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#FACC15] border-2 border-[#0A1128] text-[#0A1128] text-[10px] sm:text-xs font-extrabold shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-pulse">
+                  <span className="absolute -top-1.5 -right-1 min-[769px]:-top-2 min-[769px]:-right-1.5 inline-flex items-center justify-center w-5 h-5 min-[769px]:w-6 min-[769px]:h-6 rounded-full bg-[#FACC15] border-2 border-[#0A1128] text-[#0A1128] text-[10px] min-[769px]:text-xs font-extrabold shadow-[0_0_12px_rgba(250,204,21,0.95)] animate-pulse">
                     !
                   </span>
                 )}
               </button>
             </div>
 
-            <p className="text-center text-[9px] sm:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-extrabold text-[#93C5FD]">
+            <p className="text-center text-[9px] min-[769px]:text-[11px] [@media(max-height:520px)]:text-[9px] leading-tight font-extrabold text-[#93C5FD]">
               Swipe or Arrow Keys / WASD: Switch Lanes · Jump · Slide under Laundry &amp; Pots
             </p>
           </div>
@@ -1495,7 +1498,7 @@ export default function App() {
       {/* ==================== UNIFIED 5-TAB SHOP MODAL (Main Menu & Game Over) ==================== */}
       {(phase === 'START' || phase === 'GAME_OVER') && outfitsOpen && (
         <div className="fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4 bg-[rgba(7,13,28,0.86)]">
-          <div className="w-full max-w-[620px] bg-[#0F1E36] border-4 border-[#38BDF8] rounded-[28px] p-3.5 sm:p-5 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(56,189,248,0.24)] flex flex-col gap-3 max-h-[93dvh] overflow-y-auto">
+          <div className="w-full max-w-[620px] bg-[#0F1E36] border-4 border-[#38BDF8] rounded-[28px] p-3.5 sm:p-5 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(56,189,248,0.24)] flex flex-col gap-3 max-h-[93dvh] overflow-y-auto touch-pan-y overscroll-contain">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="font-display font-bold text-lg sm:text-2xl text-white flex items-center gap-1.5">
@@ -1912,7 +1915,7 @@ export default function App() {
       {/* ==================== 4-TAB REDDIT REWARDS & STREAK HUB ==================== */}
       {(phase === 'START' || phase === 'GAME_OVER') && rewardsOpen && (
         <div className="fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4 bg-[rgba(7,13,28,0.86)]">
-          <div className="w-full max-w-[580px] bg-[#0F1E36] border-4 border-[#FACC15] rounded-[28px] p-4 sm:p-5 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(250,204,21,0.26)] flex flex-col gap-3 max-h-[93dvh] overflow-y-auto">
+          <div className="w-full max-w-[580px] bg-[#0F1E36] border-4 border-[#FACC15] rounded-[28px] p-4 sm:p-5 shadow-[0_8px_0_#060D1A,0_0_32px_rgba(250,204,21,0.26)] flex flex-col gap-3 max-h-[93dvh] overflow-y-auto touch-pan-y overscroll-contain">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h2 className="font-display font-bold text-lg sm:text-2xl text-white">
@@ -2378,12 +2381,12 @@ export default function App() {
 
       {/* ==================== ALWAYS-VISIBLE TOP-RIGHT PAUSE/PLAY + SOUND BAR (z-999) ==================== */}
       {(phase === 'PLAYING' || phase === 'PAUSED') && (
-        <div className="fixed top-2.5 right-2.5 sm:top-4 sm:right-4 z-[999] flex items-center gap-2 pointer-events-auto">
+        <div className="mobile-top-actions fixed top-2.5 right-2.5 sm:top-4 sm:right-4 z-[999] flex items-center gap-2 pointer-events-auto">
           <button
             type="button"
             onClick={phase === 'PAUSED' ? handleResumeRun : handlePauseRun}
             aria-label={phase === 'PAUSED' ? 'Resume game' : 'Pause game'}
-            className="w-[46px] h-[46px] rounded-full bg-gradient-to-b from-[#FACC15] to-[#F59E0B] hover:from-[#FDE047] hover:to-[#F59E0B] border-3 border-[#38BDF8] ring-2 ring-[#0A1128] text-[#0A1128] shadow-[0_4px_0_#060D1A,0_0_16px_rgba(56,189,248,0.45)] active:translate-y-0.5 flex items-center justify-center cursor-pointer transition-transform"
+            className="mobile-top-action-btn w-[46px] h-[46px] rounded-full bg-gradient-to-b from-[#FACC15] to-[#F59E0B] hover:from-[#FDE047] hover:to-[#F59E0B] border-3 border-[#38BDF8] ring-2 ring-[#0A1128] text-[#0A1128] shadow-[0_4px_0_#060D1A,0_0_16px_rgba(56,189,248,0.45)] active:translate-y-0.5 flex items-center justify-center cursor-pointer transition-transform"
           >
             {phase === 'PAUSED' ? (
               <Play className="w-5 h-5 fill-current ml-0.5" />
@@ -2396,7 +2399,7 @@ export default function App() {
             type="button"
             onClick={handleToggleMute}
             aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-            className="w-[46px] h-[46px] rounded-full bg-[#0F1E36] hover:bg-[#162B4D] border-3 border-[#38BDF8] text-[#BAE6FD] hover:text-white shadow-[0_4px_0_#060D1A] active:translate-y-0.5 flex items-center justify-center cursor-pointer"
+            className="mobile-top-action-btn w-[46px] h-[46px] rounded-full bg-[#0F1E36] hover:bg-[#162B4D] border-3 border-[#38BDF8] text-[#BAE6FD] hover:text-white shadow-[0_4px_0_#060D1A] active:translate-y-0.5 flex items-center justify-center cursor-pointer"
           >
             {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
           </button>
@@ -2405,40 +2408,40 @@ export default function App() {
 
       {/* ==================== LIVE PLAYING HUD ==================== */}
       {phase === 'PLAYING' && (
-        <div className="relative z-10 h-full w-full flex flex-col justify-between items-center p-2.5 sm:p-4 pointer-events-none">
-          <div className="w-full pr-[106px] sm:pr-[116px] lg:pr-0 flex justify-center">
-            <div className="w-full max-w-[560px] flex flex-col gap-2">
+        <div className="mobile-hud-wrapper relative z-10 h-full w-full flex flex-col justify-between items-center p-2.5 sm:p-4 pointer-events-none">
+          <div className="mobile-hud-top-row w-full pr-[106px] sm:pr-[116px] lg:pr-0 flex justify-center">
+            <div className="mobile-hud-stack w-full max-w-[560px] flex flex-col gap-2">
             {/* Top Stats Bar (solid warm background, zero backdrop-blur) */}
-            <div className="pointer-events-auto flex items-center justify-between gap-2 bg-[rgba(255,253,248,0.95)] border-3 border-[#4A3525] rounded-2xl px-3 py-2 shadow-[0_4px_0_#4A3525]">
+            <div className="mobile-hud-bar pointer-events-auto flex items-center justify-between gap-2 bg-[rgba(255,253,248,0.95)] border-3 border-[#4A3525] rounded-2xl px-3 py-2 shadow-[0_4px_0_#4A3525]">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <div className="mr-1">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#4A3525]/70">
+                  <div className="mobile-hud-score-label text-[10px] font-extrabold uppercase tracking-wider text-[#4A3525]/70">
                     Score
                   </div>
-                  <div className="font-display font-bold text-lg sm:text-xl leading-none text-[#4A3525] tabular-nums">
+                  <div className="mobile-hud-score-val font-display font-bold text-lg sm:text-xl leading-none text-[#4A3525] tabular-nums">
                     {stats.score.toLocaleString()}
                   </div>
                 </div>
 
                 {stats.combo > 1 && (
-                  <span className="bg-[#FFD166] border-2 border-[#4A3525] rounded-xl px-1.5 py-0.5 font-display font-bold text-xs text-[#4A3525]">
+                  <span className="mobile-hud-chip bg-[#FFD166] border-2 border-[#4A3525] rounded-xl px-1.5 py-0.5 font-display font-bold text-xs text-[#4A3525]">
                     x{stats.combo}
                   </span>
                 )}
 
-                <div className="bg-[#FFE5EC] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
+                <div className="mobile-hud-chip bg-[#FFE5EC] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
                   🧋 {stats.treatsEaten}
                 </div>
 
-                <div className="bg-[#FFF3B0] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
+                <div className="mobile-hud-chip bg-[#FFF3B0] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
                   🪙 {saved.foodPointsWallet.toLocaleString()} FP
                 </div>
 
-                <div className="bg-[#E0F4FF] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
+                <div className="mobile-hud-chip bg-[#E0F4FF] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
                   🛒 x{saved.ownedCarts}
                 </div>
 
-                <div className="bg-[#FFE066] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
+                <div className="mobile-hud-chip bg-[#FFE066] border-2 border-[#4A3525] rounded-xl px-2 py-1 text-[11px] sm:text-xs font-extrabold text-[#4A3525] tabular-nums">
                   🔨 x{saved.ownedHammers}
                 </div>
               </div>
@@ -2448,7 +2451,7 @@ export default function App() {
                   type="button"
                   onClick={handleBackToMenu}
                   aria-label="Back to main menu"
-                  className="p-2 rounded-xl bg-[#FFF3DC] border-2 border-[#4A3525] text-[#4A3525] cursor-pointer"
+                  className="mobile-hud-home-btn p-2 rounded-xl bg-[#FFF3DC] border-2 border-[#4A3525] text-[#4A3525] cursor-pointer"
                 >
                   <Home className="w-4 h-4" />
                 </button>
@@ -2459,34 +2462,34 @@ export default function App() {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
                 {stats.jetpackSecondsLeft > 0 ? (
-                  <div className="bg-[#0F1E36] border-2 border-[#38BDF8] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#38BDF8] shadow-[0_3px_0_#060D1A] inline-flex items-center gap-1.5 tabular-nums">
+                  <div className="mobile-hud-pill bg-[#0F1E36] border-2 border-[#38BDF8] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#38BDF8] shadow-[0_3px_0_#060D1A] inline-flex items-center gap-1.5 tabular-nums">
                     <span>🚀</span>
                     <span>ROOFTOP SKY FLIGHT</span>
                   </div>
                 ) : stats.basementSecondsLeft > 0 && stats.basementAquariumSecondsLeft > 0 ? (
-                  <div className="bg-[#052C44] border-2 border-[#22D3EE] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#67E8F9] shadow-[0_3px_0_#060D1A] inline-flex items-center gap-1.5 tabular-nums">
+                  <div className="mobile-hud-pill bg-[#052C44] border-2 border-[#22D3EE] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#67E8F9] shadow-[0_3px_0_#060D1A] inline-flex items-center gap-1.5 tabular-nums">
                     <span>🐠</span>
                     <span>GLOWING AQUARIUM ({stats.basementAquariumSecondsLeft}s)</span>
                   </div>
                 ) : stats.basementSecondsLeft > 0 ? (
-                  <div className="bg-[#090B10] border-2 border-[#38BDF8] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#E2E8F0] shadow-[0_3px_0_#000000] inline-flex items-center gap-1.5 tabular-nums">
+                  <div className="mobile-hud-pill bg-[#090B10] border-2 border-[#38BDF8] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#E2E8F0] shadow-[0_3px_0_#000000] inline-flex items-center gap-1.5 tabular-nums">
                     <span>🕯️</span>
                     <span>DARK BASEMENT ({stats.basementSecondsLeft}s)</span>
                   </div>
                 ) : stats.upstairsSecondsLeft > 0 ? (
-                  <div className="bg-[#1E1B4B] border-2 border-[#FACC15] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#FACC15] shadow-[0_3px_0_#060D1A] inline-flex items-center gap-1.5 tabular-nums">
+                  <div className="mobile-hud-pill bg-[#1E1B4B] border-2 border-[#FACC15] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#FACC15] shadow-[0_3px_0_#060D1A] inline-flex items-center gap-1.5 tabular-nums">
                     <span>🏛️</span>
                     <span>2ND FLOOR GALLERY ({stats.upstairsSecondsLeft}s)</span>
                   </div>
                 ) : stats.spookySecondsLeft > 0 ? (
-                  <div className="bg-[#1A1025] border-2 border-[#FF9E00] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#FF9E00] shadow-[0_3px_0_#0D0A12] inline-flex items-center gap-1.5 tabular-nums">
+                  <div className="mobile-hud-pill bg-[#1A1025] border-2 border-[#FF9E00] rounded-full px-3.5 py-1 text-xs font-extrabold text-[#FF9E00] shadow-[0_3px_0_#0D0A12] inline-flex items-center gap-1.5 tabular-nums">
                     <span>🕷️</span>
                     <span>OLD STORE ROOM ({stats.spookySecondsLeft}s)</span>
                   </div>
                 ) : (
                   <div
                     key={stats.zoneIndex}
-                    className="bg-[rgba(255,253,248,0.92)] border-2 border-[#4A3525] rounded-full px-3 py-1 text-[11px] font-extrabold text-[#4A3525] shadow-[0_2px_0_#4A3525] inline-flex items-center gap-1"
+                    className="mobile-hud-pill bg-[rgba(255,253,248,0.92)] border-2 border-[#4A3525] rounded-full px-3 py-1 text-[11px] font-extrabold text-[#4A3525] shadow-[0_2px_0_#4A3525] inline-flex items-center gap-1"
                   >
                     <span>{(ZONE_META[stats.zoneIndex] ?? ZONE_META[0]).emoji}</span>
                     <span>{(ZONE_META[stats.zoneIndex] ?? ZONE_META[0]).label}</span>
@@ -2495,7 +2498,7 @@ export default function App() {
 
                 {/* Compact Live Daily Mission Progress Pill */}
                 <div
-                  className={`rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold border-2 tabular-nums ${
+                  className={`mobile-hud-pill rounded-full px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold border-2 tabular-nums ${
                     dailyChallengeCompletedToday
                       ? 'bg-[#064E3B] border-[#10B981] text-[#A7F3D0]'
                       : 'bg-[#0F1E36] border-[#FACC15] text-[#FDE047]'
@@ -2510,7 +2513,7 @@ export default function App() {
               </div>
 
               {stats.chaserClose && stats.jetpackSecondsLeft <= 0 && (
-                <div className="bg-[#FF4D6D] border-2 border-[#4A3525] rounded-xl px-2.5 py-1 text-[11px] font-extrabold text-white shadow-[0_3px_0_#4A3525] whitespace-nowrap">
+                <div className="mobile-hud-pill bg-[#FF4D6D] border-2 border-[#4A3525] rounded-xl px-2.5 py-1 text-[11px] font-extrabold text-white shadow-[0_3px_0_#4A3525] whitespace-nowrap">
                   ⚾ {chaserChar === 'smochi' ? 'Smochi' : 'Mochi'} Close!
                 </div>
               )}
@@ -2518,7 +2521,7 @@ export default function App() {
 
             {/* Clean Smooth-Draining Jetpack Power Bar (Power Bar Only — No Timer Text) */}
             {stats.jetpackSecondsLeft > 0 && (
-              <div className="self-center w-full max-w-xs sm:max-w-sm bg-[#0F1E36] border-2 border-[#38BDF8] rounded-2xl px-3.5 py-2 shadow-[0_4px_0_#060D1A,0_0_20px_rgba(56,189,248,0.38)]">
+              <div className="mobile-jetpack-bar self-center w-full max-w-xs sm:max-w-sm bg-[#0F1E36] border-2 border-[#38BDF8] rounded-2xl px-3.5 py-2 shadow-[0_4px_0_#060D1A,0_0_20px_rgba(56,189,248,0.38)]">
                 <div className="flex items-center justify-center text-xs font-display font-bold mb-1.5 text-[#FACC15]">
                   <span>🚀 JETPACK POWER</span>
                 </div>
@@ -2556,7 +2559,7 @@ export default function App() {
           </div>
 
           {/* Right-Side Inventory Ride Bubble (Uses Saved Shopping Carts / 20s Shield Countdown) */}
-          <div className="pointer-events-auto absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+          <div className="mobile-ride-dock pointer-events-auto absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
             <button
               type="button"
               onClick={handleSummonRide}
@@ -2568,7 +2571,7 @@ export default function App() {
                     ? `Use 1 Shopping Cart (${saved.ownedCarts} owned)`
                     : 'No Shopping Carts owned'
               }
-              className={`relative w-[68px] h-[68px] rounded-full border-3 border-[#4A3525] flex flex-col items-center justify-center transition-transform ${
+              className={`mobile-ride-btn relative w-[68px] h-[68px] rounded-full border-3 border-[#4A3525] flex flex-col items-center justify-center transition-transform ${
                 stats.activeRide
                   ? 'bg-[#E0F4FF] shadow-[0_4px_0_#4A3525] cursor-default'
                   : canUseCart
@@ -2627,9 +2630,68 @@ export default function App() {
             ))}
           </div>
 
-          {/* Bottom Control Hint */}
-          <div className="bg-[rgba(255,253,248,0.88)] border-2 border-[#4A3525] rounded-full px-3 py-1 text-[11px] font-extrabold text-[#4A3525]">
+          {/* Desktop Control Hint (Hidden on mobile/touch devices) */}
+          <div className="desktop-control-hint bg-[rgba(255,253,248,0.88)] border-2 border-[#4A3525] rounded-full px-3 py-1 text-[11px] font-extrabold text-[#4A3525]">
             Swipe or Keys: ◀ ▶ Lane · ▲ Jump · ▼ Slide
+          </div>
+
+          {/* Mobile/Touch On-Screen Control Buttons (Visible only on <=768px or coarse pointer) */}
+          <div
+            className="mobile-touch-controls pointer-events-auto w-full max-w-[420px] items-center justify-center gap-1.5 pb-1 touch-none select-none"
+            style={{ touchAction: 'none', userSelect: 'none' }}
+          >
+            <button
+              type="button"
+              aria-label="Move Left"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                engineActionsRef.current?.moveLane(-1);
+              }}
+              className="flex-1 min-h-[44px] py-1.5 px-2 rounded-2xl bg-[#0F1E36]/45 active:bg-[#38BDF8]/60 border-2 border-white/35 text-white/95 shadow-[0_3px_0_rgba(6,13,26,0.55)] active:translate-y-0.5 flex flex-col items-center justify-center leading-none touch-none select-none cursor-pointer"
+            >
+              <span className="text-base leading-none">◀</span>
+              <span className="text-[9px] font-extrabold tracking-wide opacity-90 mt-0.5">Left</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Jump"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                engineActionsRef.current?.jump();
+              }}
+              className="flex-1 min-h-[44px] py-1.5 px-2 rounded-2xl bg-[#0F1E36]/45 active:bg-[#34D399]/60 border-2 border-white/35 text-white/95 shadow-[0_3px_0_rgba(6,13,26,0.55)] active:translate-y-0.5 flex flex-col items-center justify-center leading-none touch-none select-none cursor-pointer"
+            >
+              <span className="text-base leading-none">▲</span>
+              <span className="text-[9px] font-extrabold tracking-wide opacity-90 mt-0.5">Jump</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Slide"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                engineActionsRef.current?.slide();
+              }}
+              className="flex-1 min-h-[44px] py-1.5 px-2 rounded-2xl bg-[#0F1E36]/45 active:bg-[#FACC15]/60 border-2 border-white/35 text-white/95 shadow-[0_3px_0_rgba(6,13,26,0.55)] active:translate-y-0.5 flex flex-col items-center justify-center leading-none touch-none select-none cursor-pointer"
+            >
+              <span className="text-base leading-none">▼</span>
+              <span className="text-[9px] font-extrabold tracking-wide opacity-90 mt-0.5">Slide</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Move Right"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                engineActionsRef.current?.moveLane(1);
+              }}
+              className="flex-1 min-h-[44px] py-1.5 px-2 rounded-2xl bg-[#0F1E36]/45 active:bg-[#38BDF8]/60 border-2 border-white/35 text-white/95 shadow-[0_3px_0_rgba(6,13,26,0.55)] active:translate-y-0.5 flex flex-col items-center justify-center leading-none touch-none select-none cursor-pointer"
+            >
+              <span className="text-base leading-none">▶</span>
+              <span className="text-[9px] font-extrabold tracking-wide opacity-90 mt-0.5">Right</span>
+            </button>
           </div>
         </div>
       )}

@@ -31,6 +31,9 @@ export interface RunnerEngineActions {
   summonRide: (kind?: RideKind) => void;
   smashWithHammer: () => void;
   forfeitHammer: () => void;
+  moveLane: (delta: -1 | 1) => void;
+  jump: () => void;
+  slide: () => void;
 }
 
 export type CutsceneBeat = 'sneak' | 'munch' | 'caught' | 'bolt';
@@ -1555,7 +1558,21 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
     renderer.setSize(w, h);
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.style.touchAction = 'none';
+    container.style.overscrollBehavior = 'none';
+    container.style.userSelect = 'none';
+    container.style.webkitUserSelect = 'none';
+    renderer.domElement.style.touchAction = 'none';
+    renderer.domElement.style.overscrollBehavior = 'none';
+    renderer.domElement.style.userSelect = 'none';
+    renderer.domElement.style.webkitUserSelect = 'none';
+    renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
+
+    const preventTouchScroll = (ev: TouchEvent) => {
+      if (ev.cancelable) ev.preventDefault();
+    };
+    container.addEventListener('touchmove', preventTouchScroll, { passive: false });
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(ZONE_META[0].bgHex);
@@ -2582,6 +2599,18 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
           state.bonkAnimTime = 0;
           playerRig.dizzyStars.visible = true;
           propsRef.current.onBonkCrash({ ...getSnapshotStats(), chaserClose: true });
+        },
+        moveLane: (delta: -1 | 1) => {
+          if (propsRef.current.phase !== 'PLAYING') return;
+          inputRef.current.moveLane(delta);
+        },
+        jump: () => {
+          if (propsRef.current.phase !== 'PLAYING') return;
+          inputRef.current.jump();
+        },
+        slide: () => {
+          if (propsRef.current.phase !== 'PLAYING') return;
+          inputRef.current.slide();
         },
       };
     }
@@ -4435,6 +4464,7 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
       stdMatCache.forEach((m) => m.dispose());
       disposeObject3D(scene);
       disposeZoneResources(floorMaterials, zoneAssets);
+      container.removeEventListener('touchmove', preventTouchScroll);
       renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
@@ -4442,12 +4472,13 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
     };
   }, []);
 
-  // Touch Swipe Detection (Left / Right / Up / Down)
+  // Touch Swipe Detection (Left / Right / Up / Down) with 25px threshold
   const touchOrigin = useRef<{ x: number; y: number } | null>(null);
 
   return (
     <div
-      className="relative w-full h-full touch-none select-none"
+      className="relative w-full h-full touch-none overscroll-none select-none"
+      style={{ touchAction: 'none', overscrollBehavior: 'none', userSelect: 'none' }}
       onPointerDown={(e) => {
         touchOrigin.current = { x: e.clientX, y: e.clientY };
       }}
@@ -4455,8 +4486,8 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
         if (!touchOrigin.current || propsRef.current.phase !== 'PLAYING') return;
         const dx = e.clientX - touchOrigin.current.x;
         const dy = e.clientY - touchOrigin.current.y;
-        const threshold = 26;
-        if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) {
+        const threshold = 25;
+        if (Math.abs(dx) >= threshold || Math.abs(dy) >= threshold) {
           if (Math.abs(dx) > Math.abs(dy)) {
             inputRef.current.moveLane(dx > 0 ? 1 : -1);
           } else {
@@ -4469,8 +4500,15 @@ export const SubwaySurfers3DEngine: React.FC<SubwaySurfers3DEngineProps> = ({
       onPointerUp={() => {
         touchOrigin.current = null;
       }}
+      onPointerCancel={() => {
+        touchOrigin.current = null;
+      }}
     >
-      <div ref={mountRef} className="w-full h-full" />
+      <div
+        ref={mountRef}
+        className="w-full h-full touch-none overscroll-none select-none"
+        style={{ touchAction: 'none', overscrollBehavior: 'none', userSelect: 'none' }}
+      />
     </div>
   );
 };
